@@ -1,0 +1,198 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+
+/* Design System — Raseshwari Design
+   Industrial-Modern: Navy + Gold + Steel
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Core palette */
+    --background: 210 25% 97%;
+    --foreground: 220 40% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 40% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 40% 10%;
+
+    /* Navy Blue — primary brand */
+    --primary: 220 60% 15%;
+    --primary-foreground: 40 90% 55%;
+
+    /* Gold — accent */
+    --gold: 40 90% 55%;
+    --gold-light: 42 95% 68%;
+    --gold-foreground: 220 60% 10%;
+
+    /* Steel blue — secondary */
+    --secondary: 210 30% 25%;
+    --secondary-foreground: 210 20% 90%;
+
+    --muted: 210 20% 92%;
+    --muted-foreground: 215 20% 45%;
+
+    --accent: 40 90% 55%;
+    --accent-foreground: 220 60% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 25% 85%;
+    --input: 215 25% 85%;
+    --ring: 40 90% 55%;
+
+    --radius: 0.375rem;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(220 60% 8%) 0%, hsl(215 55% 18%) 60%, hsl(210 45% 22%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(38 85% 48%), hsl(42 95% 65%));
+    --gradient-navy: linear-gradient(180deg, hsl(220 60% 12%) 0%, hsl(220 55% 20%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(210 20% 97%) 100%);
+
+    /* Shadows */
+    --shadow-gold: 0 4px 20px hsl(40 90% 55% / 0.3);
+    --shadow-navy: 0 8px 30px hsl(220 60% 10% / 0.2);
+    --shadow-card: 0 2px 20px hsl(220 30% 20% / 0.08);
+
+    /* Sidebar */
+    --sidebar-background: 220 60% 12%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 40 90% 55%;
+    --sidebar-primary-foreground: 220 60% 10%;
+    --sidebar-accent: 220 50% 20%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 220 40% 22%;
+    --sidebar-ring: 40 90% 55%;
+  }
+
+  .dark {
+    --background: 220 60% 8%;
+    --foreground: 210 20% 95%;
+    --card: 220 55% 12%;
+    --card-foreground: 210 20% 95%;
+    --popover: 220 55% 12%;
+    --popover-foreground: 210 20% 95%;
+    --primary: 40 90% 55%;
+    --primary-foreground: 220 60% 10%;
+    --secondary: 220 40% 20%;
+    --secondary-foreground: 210 20% 90%;
+    --muted: 220 40% 18%;
+    --muted-foreground: 215 20% 60%;
+    --accent: 40 90% 55%;
+    --accent-foreground: 220 60% 10%;
+    --border: 220 40% 22%;
+    --input: 220 40% 22%;
+    --ring: 40 90% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+  }
+}
+
+@layer components {
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .gold-text {
+    color: hsl(var(--gold));
+  }
+
+  .gold-line {
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--gradient-gold);
+    border-radius: 2px;
+  }
+
+  .nav-link {
+    @apply relative text-sm font-medium tracking-wider uppercase transition-colors duration-200;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 0.08em;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-gold);
+    transition: width 0.3s ease;
+  }
+
+  .nav-link:hover::after {
+    width: 100%;
+  }
+
+  .btn-gold {
+    background: var(--gradient-gold);
+    color: hsl(var(--gold-foreground));
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-gold);
+    transition: all 0.3s ease;
+  }
+
+  .btn-gold:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px hsl(40 90% 55% / 0.45);
+  }
+
+  .btn-outline-gold {
+    border: 2px solid hsl(var(--gold));
+    color: hsl(var(--gold));
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    background: transparent;
+  }
+
+  .btn-outline-gold:hover {
+    background: hsl(var(--gold) / 0.1);
+    transform: translateY(-2px);
+  }
+
+  .service-card {
+    background: var(--gradient-card);
+    box-shadow: var(--shadow-card);
+    border: 1px solid hsl(var(--border));
+    transition: all 0.35s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px hsl(220 60% 10% / 0.15);
+    border-color: hsl(var(--gold) / 0.4);
+  }
+}
